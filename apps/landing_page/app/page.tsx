@@ -12,15 +12,21 @@ const ibmPlexSans = IBM_Plex_Sans({
 
 export default async function Home() {
   return (
-    <div className="flex justify-center items-center h-dvh">
+    <div className="flex justify-center items-center mt-52">
       <div className="flex flex-col justify-center items-center gap-4">
-        <p className={`${ibmPlexSerif.className} font-bold text-5xl`}>
+        <p
+          className={`${ibmPlexSerif.className} font-bold text-5xl text-center`}
+        >
           Rizqi Pratama
         </p>
         <p>__________</p>
-        <p className={`${ibmPlexSans.className} font-light text-2xl`}>
+
+        <p
+          className={`${ibmPlexSans.className} font-light text-2xl text-center`}
+        >
           In Building data backbone a.k.a Backend.
         </p>
+
         <div
           className={`${ibmPlexSans.className} font-light text-md flex justify-center items-center gap-4 mt-4 underline underline-offset-4`}
         >

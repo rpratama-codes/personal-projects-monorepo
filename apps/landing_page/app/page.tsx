@@ -19,7 +19,7 @@ export default async function Home() {
         </p>
         <p>__________</p>
         <p className={`${ibmPlexSans.className} font-light text-2xl`}>
-          In Building a data backbone a.k.a Backend.
+          In Building data backbone a.k.a Backend.
         </p>
         <div
           className={`${ibmPlexSans.className} font-light text-md flex justify-center items-center gap-4 mt-4 underline underline-offset-4`}

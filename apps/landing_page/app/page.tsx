@@ -71,7 +71,7 @@ export default function Home() {
             },
           ].map((item, index) => {
             return (
-              <HomeBadge key={index} badgeName={item.text} image={item.image} />
+              <HomeBadge key={index} badgeName={item.text} image={item.image} link={item.link} />
             );
           })}
         </div>

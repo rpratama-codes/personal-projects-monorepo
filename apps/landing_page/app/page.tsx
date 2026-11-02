@@ -2,7 +2,6 @@
 
 import { IBM_Plex_Serif, Poppins } from "next/font/google";
 import { HomeBadge } from "./_components/home-badge";
-import { useEffect, useState } from "react";
 
 const ibmPlexSerif = IBM_Plex_Serif({
 	subsets: ["latin"],
@@ -15,38 +14,25 @@ const poppins = Poppins({
 });
 
 export default function Home() {
-	const [systemTheme, setSystemTheme] = useState(false);
-	const [theme, setTheme] = useState<"dark" | "light">("light");
-
-	const toggleTheme = () => {
-		setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
-	};
-
-	// useEffect(() => {
-	//   const mq = window.matchMedia("(prefers-color-scheme: dark)");
-	//   if (mq.matches && systemTheme) {
-	//     setTheme("dark");
-	//   }
-	//   document.documentElement.setAttribute("data-theme", theme);
-	// }, [theme, systemTheme]);
-
 	return (
-		<div className="flex justify-center mt-20 lg:mt-52  ">
-			<div className="flex flex-col justify-center items-center gap-4">
-				<p
-					className={`${ibmPlexSerif.className} font-bold text-5xl text-center`}
+		<main className="flex justify-center items-center min-h-screen px-4 py-12 md:py-20">
+			<div className="flex flex-col justify-center items-center gap-4 text-center max-w-4xl w-full">
+				<h1
+					className={`${ibmPlexSerif.className} font-bold text-3xl sm:text-4xl md:text-5xl leading-tight`}
 				>
 					Rizqi Pratama
-				</p>
-				{/* <button onClick={toggleTheme}>Toggle Theme</button> */}
-				{/* <p>__________</p> */}
+				</h1>
 
-				<p className={`${poppins.className} font-light text-2xl text-center w`}>
-					In Building data backbone a.k.a Backend.
+				<div className="w-16 h-0.5 bg-current opacity-30 my-2" />
+
+				<p
+					className={`${poppins.className} font-light text-base sm:text-xl md:text-2xl max-w-2xl leading-relaxed`}
+				>
+					Trusted Site Reliability Engineer / DevOps Engineer.
 				</p>
 
 				<div
-					className={`${poppins.className} font-light mx-auto w-full justify-center flex flex-wrap`}
+					className={`${poppins.className} font-light w-full justify-center flex flex-wrap gap-3 sm:gap-4 mt-4`}
 				>
 					{[
 						{
@@ -69,18 +55,16 @@ export default function Home() {
 							link: "https://life.rpratama.web.id",
 							image: "media/life-blog.png",
 						},
-					].map((item, index) => {
-						return (
-							<HomeBadge
-								key={index}
-								badgeName={item.text}
-								image={item.image}
-								link={item.link}
-							/>
-						);
-					})}
+					].map((item, index) => (
+						<HomeBadge
+							key={index}
+							badgeName={item.text}
+							image={item.image}
+							link={item.link}
+						/>
+					))}
 				</div>
 			</div>
-		</div>
+		</main>
 	);
 }

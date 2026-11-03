@@ -15,8 +15,11 @@ const poppins = Poppins({
 
 export default function Home() {
 	return (
-		<main className="flex justify-center items-center min-h-screen px-4 py-12 md:py-20">
-			<div className="flex flex-col justify-center items-center gap-4 text-center max-w-4xl w-full">
+		<main
+			className="flex justify-center min-h-screen px-4 py-12 md:py-20"
+			id="a"
+		>
+			<div className="flex flex-col items-center pt-[5%] gap-4 text-center max-w-4xl w-full">
 				<h1
 					className={`${ibmPlexSerif.className} font-bold text-3xl sm:text-4xl md:text-5xl leading-tight`}
 				>

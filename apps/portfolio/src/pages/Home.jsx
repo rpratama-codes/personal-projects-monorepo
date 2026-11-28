@@ -36,7 +36,7 @@ export default function Home() {
         </div>
 
         <div className=" flex flex-col items-center gap-2 drop-shadow-2xl max-lg:order-first max-lg:pt-10">
-          <img className=' h-96 object-scale-down' src='https://res.cloudinary.com/owncloudinarycdn/image/upload/v1703088002/cth9hc7lvoitbezc6nlm.png' />
+          <img className=' h-96 object-scale-down' src='https://ik.imagekit.io/rcloud/static/photo.jpeg' />
           <div className="text-center">
             <p className=" font-bold text-3xl">Rizqi Pratama</p>
             <p>Backend | Fullstack Developer</p>
@@ -59,7 +59,7 @@ export default function Home() {
                   window.scrollTo(0, 0)
                   dispatch(AppSlice.setProject(project))
                 }}
-                  className='border-gray bottom-2 shadow-sm hover:bg-black 
+                  className='border-gray bottom-2 shadow-sm hover:bg-black
                   flex flex-col items-center p-4 border-2 border-black hover:text-white max-w-[360px]' >
                   <img src={project.image} alt={project.name} style={{ maxWidth: 240, objectFit: 'scale-down', objectPosition: 'center' }} />
                   <p className=' font-bold text-xl p-2'>{project.name}</p>

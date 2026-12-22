@@ -9,19 +9,19 @@
     "lint": "pnpm dlx @biomejs/biome format --write ./app"
   },
   "dependencies": {
-    "next": "16.1.6",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.2.5",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@biomejs/biome": "^2.6.11",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^20.19.43",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "postcss-import": "^16.1.1",
-    "sass": "^1.93.2",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "postcss-import": "^16.2.0",
+    "sass": "^1.109.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
   }
 }

@@ -1,0 +1,23 @@
+id: 'portfolio'
+
+tasks:
+  install:
+    command: 'npm install'
+
+  dev:
+    command: 'vite --host'
+    preset: 'server'
+
+  build:
+    command: 'vite build'
+    outputs:
+      - 'dist'
+
+  lint:
+    command: 'eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0'
+
+  preview:
+    command: 'vite preview'
+    deps:
+      - '~:build'
+    preset: 'server'

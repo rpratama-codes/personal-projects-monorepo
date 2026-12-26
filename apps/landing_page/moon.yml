@@ -1,0 +1,27 @@
+id: 'landing_page'
+
+tasks:
+  install:
+    command: 'npm install'
+
+  dev:
+    command: 'next dev --turbopack'
+    preset: 'server'
+
+  build:
+    command: 'next build --turbopack'
+    outputs:
+      - '.next'
+
+  start:
+    command: 'next start'
+    deps:
+      - '~:build'
+    preset: 'server'
+
+  lint:
+    command: 'pnpm dlx @biomejs/biome format --write ./app'
+    inputs:
+      - 'app/**/*'
+    options:
+      cache: false

@@ -13,7 +13,7 @@ Personal portfolio single-page application for **Rizqi Pratama**, featuring a he
 - **Styling & UI**: Tailwind CSS v3, Sass, `@lottiefiles/react-lottie-player`, `react-feather`, `react-animated-cursor`, `react-markdown`
 - **HTTP**: Axios
 - **Linter**: ESLint 8 (`eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
-- **Deployment**: Managed via root [vercel.json](../../vercel.json) (`portfolio` service with SPA fallback rewrite)
+- **Deployment**: Vercel SPA rewrite & ignore-build config (`vercel.json`)
 
 ## Routes
 
@@ -39,6 +39,7 @@ apps/portfolio/
 ├── moon.yml                 # Moon project & task configuration
 ├── tailwind.config.js
 ├── postcss.config.js
+├── vercel.json              # Vercel ignoreCommand & SPA fallback rewrite
 ├── vite.config.js
 └── package.json
 ```

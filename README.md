@@ -96,11 +96,11 @@ moon project portfolio
 
 For full technical details on Moon's architecture, configuration, caching, presets, CI workflows, Proto toolchain management, and adding new projects, read [`docs/moon-guide.md`](./docs/moon-guide.md).
 
-## Deployment (Vercel Services)
+## Deployment (Vercel)
 
-Both active apps are deployed through a single **Vercel Services** project configured in the root [`vercel.json`](./vercel.json):
+Each active app is deployed as its own Vercel project connected to this monorepo with its **Root Directory** set to the app folder:
 
-- **`portfolio.rpratama.web.id`** → `portfolio` (`apps/portfolio`)
-- **Default host** → `landing_page` (`apps/landing_page`)
+- **`landing_page`**: Root Directory `apps/landing_page` (configured via [`apps/landing_page/vercel.json`](./apps/landing_page/vercel.json))
+- **`portfolio`**: Root Directory `apps/portfolio` (configured via [`apps/portfolio/vercel.json`](./apps/portfolio/vercel.json), e.g. `portfolio.rpratama.web.id`)
 
-Each service uses [`scripts/vercel-ignore.sh`](./scripts/vercel-ignore.sh) as its `ignoreCommand` so Vercel skips rebuilding services that have no changes since the previous deployment.
+Both apps use [`scripts/vercel-ignore.sh`](./scripts/vercel-ignore.sh) as their `ignoreCommand` so Vercel skips rebuilding an app when its files have not changed since its previous deployment.

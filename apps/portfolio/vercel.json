@@ -1,9 +1,0 @@
-{
-  "ignoreCommand": "bash ../../scripts/vercel-ignore.sh apps/portfolio",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
-  ]
-}

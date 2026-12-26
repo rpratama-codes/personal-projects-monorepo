@@ -6,10 +6,10 @@
 #   exit 1 -> Proceed with the build (app IS affected, or unable to determine)
 #
 # Usage:
-#   From an app's Root Directory (e.g. apps/landing_page):
-#     bash ../../scripts/vercel-ignore.sh apps/landing_page
+#   From root vercel.json (Vercel Services) or any subdirectory:
+#     bash "$(git rev-parse --show-toplevel)/scripts/vercel-ignore.sh" apps/landing_page
 #   Multiple paths (e.g. app + shared packages):
-#     bash ../../scripts/vercel-ignore.sh apps/landing_page packages/ui
+#     bash "$(git rev-parse --show-toplevel)/scripts/vercel-ignore.sh" apps/landing_page packages/ui
 
 set -u
 

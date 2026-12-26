@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "landing_page": {
+      "root": "apps/landing_page",
+      "framework": "nextjs",
+      "installCommand": "npm install",
+      "ignoreCommand": "bash \"$(git rev-parse --show-toplevel)/scripts/vercel-ignore.sh\" apps/landing_page"
+    },
+    "portfolio": {
+      "root": "apps/portfolio",
+      "framework": "vite",
+      "installCommand": "npm install",
+      "outputDirectory": "dist",
+      "ignoreCommand": "bash \"$(git rev-parse --show-toplevel)/scripts/vercel-ignore.sh\" apps/portfolio",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/"
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio.rpratama.web.id"
+        }
+      ],
+      "destination": {
+        "service": "portfolio"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "landing_page"
+      }
+    }
+  ]
+}

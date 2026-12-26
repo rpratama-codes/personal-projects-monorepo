@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landing Page (`portal-personal`)
 
-## Getting Started
+Personal portal / landing page for **Rizqi Pratama**, serving as the central hub linking to Portfolio, GitHub, Tech Blog, and Life Blog.
 
-First, run the development server:
+- **Monorepo path**: `apps/landing_page`
+- **Moon project ID**: `landing_page`
+- **Package name**: `portal-personal`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router + Turbopack)
+- **UI**: React 19, TypeScript, Tailwind CSS v4 (`@tailwindcss/postcss`), Sass
+- **Fonts**: `IBM Plex Serif` & `Poppins` via `next/font/google`
+- **Formatter / Linter**: Biome (`@biomejs/biome`)
+
+## Project Structure
+
+```text
+apps/landing_page/
+├── app/
+│   ├── _components/
+│   │   ├── home-badge.tsx   # Reusable navigation badge component
+│   │   └── home-badge.sass
+│   ├── globals.sass         # Global styles
+│   ├── layout.tsx           # Root HTML layout & site metadata
+│   └── page.tsx             # Home portal page & external links
+├── public/                  # Favicons, web manifest, and badge media assets
+├── moon.yml                 # Moon project & task configuration
+├── next.config.ts           # Next.js configuration
+├── postcss.config.mjs       # PostCSS / Tailwind CSS v4 configuration
+├── package.json
+└── tsconfig.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running with Moon
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run from the monorepo root (see [`../../docs/moon-guide.md`](../../docs/moon-guide.md)):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Install dependencies
+moon run landing_page:install
 
-## Learn More
+# Start development server (http://localhost:3000)
+moon run landing_page:dev
 
-To learn more about Next.js, take a look at the following resources:
+# Build for production (outputs cached in .next/)
+moon run landing_page:build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start production server (automatically runs build first)
+moon run landing_page:start
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Format ./app with Biome
+moon run landing_page:lint
+```

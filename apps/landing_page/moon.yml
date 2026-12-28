@@ -5,16 +5,16 @@ tasks:
     command: 'npm install'
 
   dev:
-    command: 'next dev --turbopack'
+    command: 'npm run dev'
     preset: 'server'
 
   build:
-    command: 'next build --turbopack'
+    command: 'npm run build'
     outputs:
       - '.next'
 
   start:
-    command: 'next start'
+    command: 'npm run start'
     deps:
       - '~:build'
     preset: 'server'

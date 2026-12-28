@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial — Medium-like Blogger Theme Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-elevated: #fafafa;
+      --surface: #f2f2f2;
+      --surface-hover: #e6e6e6;
+      --text: #242424;
+      --text-muted: #6b6b6b;
+      --text-subtle: #8c8c8c;
+      --border: #f2f2f2;
+      --border-strong: #e6e6e6;
+      --accent: #1a8917;
+      --accent-hover: #156d12;
+      --code-bg: #f6f6f6;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Source Serif 4', Charter, Georgia, Cambria, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --header-height: 57px;
+      --radius-pill: 99em;
+      --radius-md: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121212;
+      --bg-elevated: #181818;
+      --surface: #222222;
+      --surface-hover: #2d2d2d;
+      --text: #ececec;
+      --text-muted: #a3a3a3;
+      --text-subtle: #7a7a7a;
+      --border: #242424;
+      --border-strong: #323232;
+      --accent: #2ea043;
+      --accent-hover: #3fb950;
+      --code-bg: #1c1c1c;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: transparent; color: inherit; padding: 0; }
+    ul, ol { margin: 0; padding: 0; }
+
+    .reading-progress {
+      position: fixed; top: 0; left: 0; width: 0%; height: 2.5px;
+      background-color: var(--accent); z-index: 1000; pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 100; height: var(--header-height);
+      background-color: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1336px; height: 100%; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .header-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
+    .site-brand {
+      display: inline-flex; align-items: center; font-family: var(--font-serif);
+      font-size: 1.625rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+      color: var(--text); white-space: nowrap;
+    }
+    .header-search {
+      display: flex; align-items: center; width: 240px; height: 40px;
+      background-color: var(--surface); border-radius: var(--radius-pill);
+      padding: 0 14px; gap: 10px;
+    }
+    .header-search:focus-within { background-color: var(--surface-hover); }
+    .header-search svg { width: 18px; height: 18px; color: var(--text-muted); flex-shrink: 0; }
+    .header-search input {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-family: var(--font-sans); font-size: 0.875rem; outline: none;
+    }
+    .header-search input::placeholder { color: var(--text-muted); }
+
+    .header-right { display: flex; align-items: center; gap: 18px; }
+    .header-nav { display: flex; align-items: center; gap: 20px; list-style: none; }
+    .header-nav button, .header-nav a {
+      font-size: 0.875rem; color: var(--text-muted); transition: color 0.15s ease;
+    }
+    .header-nav button:hover, .header-nav button.is-active, .header-nav a:hover { color: var(--text); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; color: var(--text-muted);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .icon-btn:hover { color: var(--text); background-color: var(--surface); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    .btn-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 16px; border-radius: var(--radius-pill); font-size: 0.875rem;
+      font-weight: 500; line-height: 1.25; transition: background-color 0.15s ease;
+    }
+    .btn-pill-accent { background-color: var(--accent); color: #ffffff; }
+    .btn-pill-accent:hover { background-color: var(--accent-hover); }
+
+    /* Feed Layout */
+    .site-shell { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .feed-layout { display: flex; justify-content: space-between; align-items: flex-start; }
+    .feed-main { flex: 1 1 auto; min-width: 0; max-width: 728px; padding: 24px 48px 72px 0; }
+    .feed-sidebar {
+      flex: 0 0 368px; width: 368px; padding: 36px 0 64px 40px;
+      border-left: 1px solid var(--border); position: sticky;
+      top: var(--header-height); min-height: calc(100vh - var(--header-height));
+    }
+
+    /* Topic Tabs */
+    .topic-bar-wrap {
+      position: sticky; top: var(--header-height); z-index: 20;
+      background-color: var(--bg); border-bottom: 1px solid var(--border);
+      margin-bottom: 8px; padding-top: 8px;
+    }
+    .topic-bar { display: flex; align-items: center; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+    .topic-bar::-webkit-scrollbar { display: none; }
+    .topic-tab {
+      position: relative; padding: 12px 0 14px; font-size: 0.875rem;
+      color: var(--text-muted); white-space: nowrap; transition: color 0.15s ease;
+    }
+    .topic-tab:hover { color: var(--text); }
+    .topic-tab.is-active { color: var(--text); font-weight: 500; }
+    .topic-tab.is-active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 1.5px; background-color: var(--text);
+    }
+
+    /* Feed Cards */
+    .post-card { padding: 28px 0; border-bottom: 1px solid var(--border); }
+    .post-card:last-of-type { border-bottom: none; }
+    .post-card-author {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+      font-size: 0.8125rem; color: var(--text-muted);
+    }
+    .avatar-xs {
+      width: 20px; height: 20px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; background-color: var(--text);
+      color: var(--bg); font-weight: 600; font-size: 0.6875rem; flex-shrink: 0;
+    }
+    .post-author-name, .post-card-in-label { color: var(--text); font-weight: 500; }
+    .meta-sep { color: var(--text-subtle); }
+    .post-card-body { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+    .post-card-text { flex: 1 1 auto; min-width: 0; }
+    .post-card-title {
+      margin: 0 0 6px; font-size: 1.375rem; font-weight: 700; line-height: 1.25;
+      letter-spacing: -0.022em; color: var(--text);
+    }
+    .post-card-title a:hover { opacity: 0.82; }
+    .post-card-snippet {
+      margin: 0; font-size: 0.96875rem; line-height: 1.48; color: var(--text-muted);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .post-card-thumb {
+      flex: 0 0 160px; width: 160px; height: 107px; border-radius: 3px;
+      overflow: hidden; background-color: var(--surface); margin-top: 2px;
+    }
+    .post-card-thumb svg { width: 100%; height: 100%; display: block; }
+    .post-card-footer {
+      display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 12px;
+    }
+    .post-card-meta-left {
+      display: flex; align-items: center; gap: 10px; font-size: 0.8125rem; color: var(--text-muted);
+    }
+    .topic-pill {
+      display: inline-flex; align-items: center; padding: 4px 12px;
+      border-radius: var(--radius-pill); background-color: var(--surface);
+      color: var(--text); font-size: 0.8125rem; transition: background-color 0.15s ease;
+    }
+    .topic-pill:hover { background-color: var(--surface-hover); }
+    .post-card-actions { display: flex; align-items: center; gap: 6px; }
+    .card-action-btn {
+      width: 32px; height: 32px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; color: var(--text-muted);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .card-action-btn:hover { color: var(--text); background-color: var(--surface); }
+    .card-action-btn svg { width: 18px; height: 18px; }
+    .card-action-btn.is-saved { color: var(--text); }
+    .card-action-btn.is-saved svg path { fill: currentColor; }
+
+    /* Sidebar */
+    .sidebar-block { margin-bottom: 36px; }
+    .sidebar-heading { margin: 0 0 16px; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
+    .staff-pick-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+    .staff-pick-item { display: flex; flex-direction: column; gap: 6px; }
+    .staff-pick-author { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 500; }
+    .staff-pick-title { margin: 0; font-size: 0.96875rem; font-weight: 700; line-height: 1.32; letter-spacing: -0.015em; }
+    .staff-pick-title a:hover { opacity: 0.8; }
+    .staff-pick-date { font-size: 0.75rem; color: var(--text-muted); }
+    .topics-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .topics-cloud .topic-pill { padding: 8px 16px; font-size: 0.84375rem; }
+    .sidebar-card {
+      background-color: var(--surface); border-radius: var(--radius-md);
+      padding: 20px; font-size: 0.875rem; line-height: 1.5; color: var(--text-muted);
+    }
+    .sidebar-card .sidebar-heading { margin-bottom: 8px; color: var(--text); }
+    .sidebar-card p { margin: 0; }
+    .reading-list-items { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .reading-list-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; font-size: 0.875rem; }
+    .reading-list-item a { font-weight: 600; line-height: 1.35; }
+    .reading-list-item a:hover { text-decoration: underline; }
+    .reading-list-remove { color: var(--text-subtle); padding: 2px 6px; border-radius: 4px; }
+    .reading-list-remove:hover { color: var(--text); background-color: var(--surface); }
+    .reading-list-empty { font-size: 0.84375rem; line-height: 1.55; color: var(--text-muted); margin: 0; }
+    .sidebar-footer { padding-top: 16px; border-top: 1px solid var(--border); }
+    .sidebar-footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; font-size: 0.75rem; color: var(--text-muted); }
+    .sidebar-copyright { margin-top: 14px; font-size: 0.75rem; color: var(--text-subtle); }
+
+    /* Single Article View */
+    .article-shell { max-width: 728px; margin: 0 auto; padding: 48px 24px 72px; }
+    .back-to-feed {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.84375rem;
+      color: var(--text-muted); margin-bottom: 24px;
+    }
+    .back-to-feed:hover { color: var(--text); }
+    .article-title {
+      margin: 0 0 18px; font-size: 2.625rem; font-weight: 700;
+      line-height: 1.18; letter-spacing: -0.03em;
+    }
+    .article-byline { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+    .avatar-md {
+      width: 44px; height: 44px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; background-color: var(--text);
+      color: var(--bg); font-weight: 700; font-size: 1rem; flex-shrink: 0;
+    }
+    .article-byline-info { display: flex; flex-direction: column; gap: 2px; }
+    .article-byline-top { display: flex; align-items: center; gap: 10px; font-size: 0.96875rem; }
+    .article-byline-name { font-weight: 500; }
+    .follow-inline { color: var(--accent); font-size: 0.875rem; font-weight: 500; }
+    .article-byline-meta { display: flex; align-items: center; gap: 8px; font-size: 0.84375rem; color: var(--text-muted); }
+    .article-actions-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; margin: 28px 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .action-group { display: flex; align-items: center; gap: 22px; }
+    .action-metric-btn {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.84375rem;
+      color: var(--text-muted); transition: color 0.15s ease;
+    }
+    .action-metric-btn:hover { color: var(--text); }
+    .action-metric-btn svg { width: 21px; height: 21px; }
+    .clap-btn.has-clapped { color: var(--accent); }
+    .clap-btn.is-popping svg { transform: scale(1.22); transition: transform 0.16s ease; }
+
+    .article-body {
+      font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.68;
+      letter-spacing: -0.003em; color: var(--text);
+    }
+    .article-body p { margin: 0 0 1.6em; }
+    .article-body h2 {
+      font-family: var(--font-sans); font-size: 1.55rem; font-weight: 700;
+      letter-spacing: -0.022em; line-height: 1.28; margin: 1.9em 0 0.6em;
+    }
+    .article-body blockquote {
+      margin: 1.8em 0; padding: 2px 0 2px 24px;
+      border-left: 3px solid var(--text); font-style: italic; color: var(--text-muted);
+    }
+    .article-body blockquote p:last-child { margin-bottom: 0; }
+    .article-body hr { border: none; margin: 2.4em 0; text-align: center; }
+    .article-body hr::before {
+      content: '·   ·   ·'; font-size: 1.5rem; letter-spacing: 0.45em;
+      color: var(--text-muted); padding-left: 0.45em;
+    }
+    .article-body code {
+      font-family: var(--font-mono); font-size: 0.82em;
+      background-color: var(--code-bg); padding: 2px 6px; border-radius: 4px;
+    }
+    .article-body pre {
+      position: relative; margin: 1.8em 0; padding: 20px 22px;
+      background-color: var(--code-bg); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.6;
+    }
+    .article-body pre code { background: transparent; padding: 0; font-size: inherit; }
+    .code-copy-btn {
+      position: absolute; top: 10px; right: 10px; padding: 4px 10px;
+      font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500;
+      color: var(--text-muted); background-color: var(--bg);
+      border: 1px solid var(--border-strong); border-radius: 4px;
+    }
+    .code-copy-btn:hover { color: var(--text); border-color: var(--text); }
+    .article-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 28px; }
+    .article-tags .topic-pill { padding: 8px 16px; font-size: 0.875rem; }
+
+    .author-bio-band {
+      background-color: var(--bg-elevated); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border); padding: 48px 24px;
+    }
+    .author-bio-inner {
+      max-width: 680px; margin: 0 auto; display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 24px;
+    }
+    .avatar-lg {
+      width: 64px; height: 64px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; background-color: var(--text);
+      color: var(--bg); font-weight: 700; font-size: 1.5rem; margin-bottom: 14px;
+    }
+    .author-bio-name { margin: 0 0 6px; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+    .author-bio-desc { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--text-muted); max-width: 520px; }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 28px 24px; }
+    .site-footer-inner {
+      max-width: 1200px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; font-size: 0.8125rem; color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background-color: var(--text); color: var(--bg); padding: 10px 20px;
+      border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 500;
+      box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; z-index: 999;
+    }
+    .toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .is-hidden { display: none !important; }
+
+    @media (max-width: 904px) {
+      .feed-layout { flex-direction: column; }
+      .feed-main { max-width: 100%; width: 100%; padding: 16px 0 40px; }
+      .feed-sidebar {
+        position: static; width: 100%; flex: none; min-height: auto;
+        border-left: none; border-top: 1px solid var(--border); padding: 36px 0 24px;
+      }
+    }
+    @media (max-width: 640px) {
+      .header-search { display: none; }
+      .post-card-snippet { display: none; }
+      .post-card-title { font-size: 1.0625rem; }
+      .post-card-thumb { flex: 0 0 88px; width: 88px; height: 62px; }
+      .article-title { font-size: 2rem; }
+      .article-body { font-size: 1.125rem; }
+      .author-bio-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress is-hidden" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#home" class="site-brand" id="brandLink">Editorial</a>
+        <div class="header-search">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7.5" />
+            <line x1="20" y1="20" x2="16.35" y2="16.35" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search" aria-label="Search stories" />
+        </div>
+      </div>
+
+      <div class="header-right">
+        <nav class="header-nav" aria-label="Preview switcher">
+          <button type="button" class="is-active" id="navFeedBtn">Feed View</button>
+          <button type="button" id="navArticleBtn">Article View</button>
+        </nav>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4.5" />
+            <line x1="12" y1="2" x2="12" y2="4" /><line x1="12" y1="20" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" /><line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4" y2="12" /><line x1="20" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" /><line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn-pill btn-pill-accent" id="subscribeBtn">Subscribe</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEED VIEW -->
+  <div id="feedView" class="site-shell">
+    <div class="feed-layout">
+      <main class="feed-main">
+        <div class="topic-bar-wrap">
+          <nav class="topic-bar" id="topicBar" aria-label="Story topics"></nav>
+        </div>
+        <div id="postStream"></div>
+      </main>
+
+      <aside class="feed-sidebar" aria-label="Sidebar">
+        <div class="sidebar-block">
+          <h2 class="sidebar-heading">Staff Picks</h2>
+          <ul class="staff-pick-list" id="staffPicksList"></ul>
+        </div>
+
+        <div class="sidebar-block">
+          <h2 class="sidebar-heading">Recommended topics</h2>
+          <div class="topics-cloud" id="topicsCloud"></div>
+        </div>
+
+        <div class="sidebar-block">
+          <div class="sidebar-card">
+            <h2 class="sidebar-heading">Writing on Editorial</h2>
+            <p>Thoughtful essays, engineering notes, and stories worth your time. Fully editable inside Blogger Layout.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <h2 class="sidebar-heading">Reading list</h2>
+          <div id="readingListContainer"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <ul class="sidebar-footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#rss">RSS</a></li>
+          </ul>
+          <div class="sidebar-copyright">© 2026 Editorial</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SINGLE ARTICLE VIEW -->
+  <div id="articleView" class="is-hidden">
+    <article class="article-shell">
+      <button type="button" class="back-to-feed" id="backToFeedBtn">← Back to stories</button>
+      <header>
+        <h1 class="article-title" id="artTitle"></h1>
+        <div class="article-byline">
+          <span class="avatar-md" id="artAvatar"></span>
+          <div class="article-byline-info">
+            <div class="article-byline-top">
+              <span class="article-byline-name" id="artAuthor"></span>
+              <span class="meta-sep">·</span>
+              <button type="button" class="follow-inline" id="followInlineBtn">Follow</button>
+            </div>
+            <div class="article-byline-meta">
+              <span id="artReadTime"></span>
+              <span class="meta-sep">·</span>
+              <time id="artDate"></time>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-actions-bar">
+          <div class="action-group">
+            <button type="button" class="action-metric-btn clap-btn js-clap-btn" aria-label="Clap for this story">
+              <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+              </svg>
+              <span class="js-clap-count">0</span>
+            </button>
+            <span class="action-metric-btn">
+              <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span id="artComments"></span>
+            </span>
+          </div>
+          <div class="action-group">
+            <button type="button" class="card-action-btn" id="artBookmarkBtn" aria-label="Save story">
+              <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+            <button type="button" class="card-action-btn" id="artShareBtn" aria-label="Share story">
+              <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                <polyline points="16 6 12 2 8 6" />
+                <line x1="12" y1="2" x2="12" y2="15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="article-body" id="articleBody"></div>
+      <div class="article-tags" id="artTags"></div>
+    </article>
+
+    <section class="author-bio-band">
+      <div class="author-bio-inner">
+        <div>
+          <span class="avatar-lg" id="bioAvatar"></span>
+          <h2 class="author-bio-name" id="bioName"></h2>
+          <p class="author-bio-desc" id="bioDesc"></p>
+        </div>
+        <button type="button" class="btn-pill btn-pill-accent" id="bioFollowBtn">Follow</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span class="site-brand" style="font-size: 1.25rem;">Editorial</span>
+        <span>© 2026 Editorial · Preview of medium-theme.xml</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORIES = [
+      {
+        id: 'calm-typography',
+        title: 'Why Calm Typography Makes Complex Ideas Easier to Trust',
+        snippet: 'When you strip away popups, sidebars, and noisy chrome, readers stop skimming and actually stay with an argument until the final paragraph.',
+        author: 'Elena Vance',
+        bio: 'Product designer and typographer writing about reading interfaces, calm software, and editorial craft.',
+        topic: 'Design',
+        tags: ['Design', 'Typography', 'Writing'],
+        date: 'Dec 18, 2026',
+        comments: 14,
+        palette: ['#1a8917', '#e8f5e9', '#114b10'],
+        body: `
+          <p>Most websites treat attention like a scarce mineral to be mined as quickly as possible. Banners slide down from the top, newsletters interrupt paragraph two, and three different widgets compete at the edge of your peripheral vision.</p>
+          <p>Yet the publications people return to for years almost always share a quiet restraint: generous whitespace, a comfortable 680-pixel measure, and typography chosen for sustained reading rather than novelty.</p>
+          <h2>The 680-pixel sweet spot</h2>
+          <p>Typographers have known for centuries that lines longer than 75 characters tire the eye. On the return sweep from the end of one line to the start of the next, readers subtly lose their place. Keeping body text near <code>680px</code> at <code>20px</code> serif size lands squarely in the optimal 62–72 characters per line.</p>
+          <blockquote><p>Good editorial design doesn't announce itself. It disappears the moment the second sentence pulls you into the writer's world.</p></blockquote>
+          <p>Notice how pairing a crisp geometric sans-serif for headlines and UI labels with a warm editorial serif for body copy creates immediate visual hierarchy without needing loud colors or heavy borders.</p>
+          <hr />
+          <h2>Designing for both daylight and midnight</h2>
+          <p>Using CSS custom properties makes supporting dark mode effortless while preserving Blogger's native Theme Designer variables:</p>
+          <pre><code>:root {
+  --bg: #ffffff;
+  --text: #242424;
+  --accent: #1a8917;
+}
+
+[data-theme="dark"] {
+  --bg: #121212;
+  --text: #ececec;
+  --accent: #2ea043;
+}</code></pre>
+          <p>When every surface, hairline border, and muted label derives from a small semantic palette, switching themes feels natural rather than inverted.</p>
+        `
+      },
+      {
+        id: 'fast-static-thinking',
+        title: 'Zero-Dependency JavaScript: Keeping Personal Blogs Instant in 2026',
+        snippet: 'You do not need a 400KB framework bundle to ship reading progress bars, local bookmarks, dark mode, and copyable code snippets.',
+        author: 'Marcus Chen',
+        bio: 'Staff frontend engineer obsessed with web performance, semantic HTML, and durable publishing tools.',
+        topic: 'Engineering',
+        tags: ['Engineering', 'Performance', 'JavaScript'],
+        date: 'Dec 12, 2026',
+        comments: 9,
+        palette: ['#242424', '#f2f2f2', '#6b6b6b'],
+        body: `
+          <p>Personal blogs have a remarkable advantage over complex web apps: their content is mostly text and images. That means a well-crafted blog can paint its first meaningful paragraph in under 300 milliseconds on almost any connection.</p>
+          <h2>Progressive enhancement still wins</h2>
+          <p>Every interactive touch in this theme—bookmarks stored in <code>localStorage</code>, the reading progress hairline, code block copy buttons, and dark mode persistence—runs in under 5KB of plain vanilla JavaScript with zero build step required.</p>
+          <blockquote><p>Fast pages feel respectful. They tell the reader that their time matters more than your analytics stack.</p></blockquote>
+          <p>Because Blogger serves HTML directly from Google's edge infrastructure, combining it with clean Layout v3 markup and <code>b:css='false'</code> produces Lighthouse scores that rival modern static site generators.</p>
+        `
+      },
+      {
+        id: 'notes-on-clear-writing',
+        title: 'Write for One Curious Reader, Not an Imaginary Algorithm',
+        snippet: 'The essays that travel farthest usually begin as a clear explanation written to answer a single honest question.',
+        author: 'Soraia Patel',
+        bio: 'Essayist and editor helping engineers and founders turn rough technical notes into memorable stories.',
+        topic: 'Writing',
+        tags: ['Writing', 'Essays', 'Creativity'],
+        date: 'Dec 4, 2026',
+        comments: 21,
+        palette: ['#b5651d', '#fdf3e7', '#6c3b0c'],
+        body: `
+          <p>Whenever a draft starts feeling stiff, it is usually because I am trying to impress an invisible committee instead of speaking plainly to one curious friend sitting across the table.</p>
+          <h2>Cut the throat-clearing</h2>
+          <p>Delete your first paragraph and see if the second paragraph makes a stronger opening. Nine times out of ten, it does. Readers decide within ten seconds whether you have something concrete to say.</p>
+          <hr />
+          <p>Finish with a clear takeaway or an open question that invites thoughtful responses in the comments below.</p>
+        `
+      },
+      {
+        id: 'sustainable-focus',
+        title: 'Building a Quiet Weekly Publishing Ritual That Actually Lasts',
+        snippet: 'Consistency rarely comes from heroic bursts of motivation; it comes from lowering the friction between having an idea and hitting publish.',
+        author: 'Daniel Park',
+        bio: 'Independent writer and software builder exploring tools for thought and sustainable creative habits.',
+        topic: 'Productivity',
+        tags: ['Productivity', 'Writing', 'Habits'],
+        date: 'Nov 27, 2026',
+        comments: 6,
+        palette: ['#2b59c3', '#edf2ff', '#163172'],
+        body: `
+          <p>Most blogs go quiet after four posts—not because the author ran out of ideas, but because every post felt like it had to be a definitive manifesto.</p>
+          <p>Treat your blog like a public notebook. Short 600-word notes published steadily beat ambitious 4,000-word drafts that sit unpublished forever.</p>
+        `
+      }
+    ];
+
+    const TOPICS = ['For you', 'Design', 'Engineering', 'Writing', 'Productivity'];
+    let activeTopic = 'For you';
+    let searchQuery = '';
+    let activeStory = STORIES[0];
+    let currentView = 'feed';
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+    }
+
+    function getBookmarks() {
+      try { return JSON.parse(localStorage.getItem('preview_bookmarks') || '[]'); } catch { return []; }
+    }
+    function setBookmarks(list) {
+      try { localStorage.setItem('preview_bookmarks', JSON.stringify(list)); } catch {}
+    }
+
+    function makeThumbSvg(palette, seed) {
+      return `<svg viewBox="0 0 320 214" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="214" fill="${palette[1]}" />
+        <circle cx="${70 + seed * 45}" cy="${65 + seed * 15}" r="74" fill="${palette[0]}" opacity="0.22" />
+        <rect x="44" y="128" width="160" height="12" rx="6" fill="${palette[2]}" opacity="0.35" />
+        <rect x="44" y="150" width="108" height="10" rx="5" fill="${palette[2]}" opacity="0.2" />
+        <circle cx="248" cy="148" r="36" fill="${palette[0]}" opacity="0.85" />
+      </svg>`;
+    }
+
+    function renderTopics() {
+      const bar = document.getElementById('topicBar');
+      bar.innerHTML = TOPICS.map(t =>
+        `<button type="button" class="topic-tab ${t === activeTopic ? 'is-active' : ''}" data-topic="${t}">${t}</button>`
+      ).join('');
+
+      const cloud = document.getElementById('topicsCloud');
+      cloud.innerHTML = TOPICS.slice(1).map(t =>
+        `<button type="button" class="topic-pill" data-topic="${t}">${t}</button>`
+      ).join('');
+    }
+
+    function renderStaffPicks() {
+      const el = document.getElementById('staffPicksList');
+      el.innerHTML = STORIES.slice(0, 3).map(s => `
+        <li class="staff-pick-item">
+          <div class="staff-pick-author">
+            <span class="avatar-xs">${s.author[0]}</span>
+            <span>${s.author}</span>
+          </div>
+          <h3 class="staff-pick-title"><a href="#story-${s.id}" data-open-story="${s.id}">${s.title}</a></h3>
+          <span class="staff-pick-date">${s.date}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderReadingList() {
+      const list = getBookmarks();
+      const el = document.getElementById('readingListContainer');
+      if (!list.length) {
+        el.innerHTML = `<p class="reading-list-empty">Click the bookmark icon on any story to save it here for later reading.</p>`;
+        return;
+      }
+      el.innerHTML = `<ul class="reading-list-items">${list.map(id => {
+        const s = STORIES.find(x => x.id === id);
+        if (!s) return '';
+        return `<li class="reading-list-item">
+          <a href="#story-${s.id}" data-open-story="${s.id}">${s.title}</a>
+          <button type="button" class="reading-list-remove" data-remove-bm="${s.id}" aria-label="Remove">×</button>
+        </li>`;
+      }).join('')}</ul>`;
+    }
+
+    function renderFeed() {
+      const bookmarks = getBookmarks();
+      const filtered = STORIES.filter(s => {
+        const matchTopic = activeTopic === 'For you' || s.topic === activeTopic;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || s.title.toLowerCase().includes(q) || s.snippet.toLowerCase().includes(q) || s.topic.toLowerCase().includes(q);
+        return matchTopic && matchSearch;
+      });
+
+      const stream = document.getElementById('postStream');
+      if (!filtered.length) {
+        stream.innerHTML = `<div style="padding:48px 0;color:var(--text-muted);">No stories matched "${searchQuery}".</div>`;
+        return;
+      }
+
+      stream.innerHTML = filtered.map((s, idx) => {
+        const isSaved = bookmarks.includes(s.id);
+        return `<article class="post-card">
+          <div class="post-card-author">
+            <span class="avatar-xs">${s.author[0]}</span>
+            <span class="post-author-name">${s.author}</span>
+            <span>in</span>
+            <button type="button" class="post-card-in-label" data-topic="${s.topic}">${s.topic}</button>
+          </div>
+          <div class="post-card-body">
+            <div class="post-card-text">
+              <h2 class="post-card-title"><a href="#story-${s.id}" data-open-story="${s.id}">${s.title}</a></h2>
+              <p class="post-card-snippet">${s.snippet}</p>
+            </div>
+            <a href="#story-${s.id}" class="post-card-thumb" data-open-story="${s.id}" aria-label="${s.title}">
+              ${makeThumbSvg(s.palette, idx)}
+            </a>
+          </div>
+          <div class="post-card-footer">
+            <div class="post-card-meta-left">
+              <button type="button" class="topic-pill" data-topic="${s.topic}">${s.topic}</button>
+              <time>${s.date}</time>
+              <span class="meta-sep">·</span>
+              <span>${s.comments} responses</span>
+            </div>
+            <div class="post-card-actions">
+              <button type="button" class="card-action-btn ${isSaved ? 'is-saved' : ''}" data-toggle-bm="${s.id}" aria-label="Save story">
+                <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+              <button type="button" class="card-action-btn" data-share-story="${s.id}" aria-label="Share story">
+                <svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                  <polyline points="16 6 12 2 8 6" />
+                  <line x1="12" y1="2" x2="12" y2="15" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function openArticle(storyId) {
+      const s = STORIES.find(x => x.id === storyId) || STORIES[0];
+      activeStory = s;
+      currentView = 'article';
+
+      document.getElementById('feedView').classList.add('is-hidden');
+      document.getElementById('articleView').classList.remove('is-hidden');
+      document.getElementById('readingProgress').classList.remove('is-hidden');
+      document.getElementById('navFeedBtn').classList.remove('is-active');
+      document.getElementById('navArticleBtn').classList.add('is-active');
+
+      document.getElementById('artTitle').textContent = s.title;
+      document.getElementById('artAvatar').textContent = s.author[0];
+      document.getElementById('artAuthor').textContent = s.author;
+      document.getElementById('artDate').textContent = s.date;
+      document.getElementById('artComments').textContent = s.comments;
+      document.getElementById('articleBody').innerHTML = s.body;
+
+      // Compute reading time
+      const words = document.getElementById('articleBody').innerText.trim().split(/\s+/).length;
+      document.getElementById('artReadTime').textContent = `${Math.max(1, Math.ceil(words / 200))} min read`;
+
+      // Copy code buttons
+      document.querySelectorAll('#articleBody pre').forEach(pre => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'Copy';
+        btn.onclick = () => {
+          navigator.clipboard?.writeText(pre.querySelector('code')?.textContent || pre.textContent);
+          btn.textContent = 'Copied';
+          setTimeout(() => (btn.textContent = 'Copy'), 1500);
+        };
+        pre.appendChild(btn);
+      });
+
+      document.getElementById('artTags').innerHTML = s.tags.map(t =>
+        `<button type="button" class="topic-pill" data-topic="${t}">${t}</button>`
+      ).join('');
+
+      document.getElementById('bioAvatar').textContent = s.author[0];
+      document.getElementById('bioName').textContent = `Written by ${s.author}`;
+      document.getElementById('bioDesc').textContent = s.bio;
+
+      syncArticleControls();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openFeed() {
+      currentView = 'feed';
+      document.getElementById('articleView').classList.add('is-hidden');
+      document.getElementById('readingProgress').classList.add('is-hidden');
+      document.getElementById('feedView').classList.remove('is-hidden');
+      document.getElementById('navArticleBtn').classList.remove('is-active');
+      document.getElementById('navFeedBtn').classList.add('is-active');
+      renderFeed();
+      renderReadingList();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function syncArticleControls() {
+      const claps = parseInt(localStorage.getItem('preview_claps_' + activeStory.id) || '0', 10);
+      document.querySelectorAll('.js-clap-btn').forEach(btn => {
+        btn.classList.toggle('has-clapped', claps > 0);
+        btn.querySelector('.js-clap-count').textContent = claps;
+      });
+      const isSaved = getBookmarks().includes(activeStory.id);
+      document.getElementById('artBookmarkBtn').classList.toggle('is-saved', isSaved);
+    }
+
+    // Event Delegation
+    document.addEventListener('click', e => {
+      const topicEl = e.target.closest('[data-topic]');
+      if (topicEl) {
+        activeTopic = topicEl.getAttribute('data-topic');
+        if (!TOPICS.includes(activeTopic)) activeTopic = 'For you';
+        renderTopics();
+        openFeed();
+        return;
+      }
+
+      const openEl = e.target.closest('[data-open-story]');
+      if (openEl) {
+        e.preventDefault();
+        openArticle(openEl.getAttribute('data-open-story'));
+        return;
+      }
+
+      const bmEl = e.target.closest('[data-toggle-bm]');
+      if (bmEl) {
+        const id = bmEl.getAttribute('data-toggle-bm');
+        let list = getBookmarks();
+        if (list.includes(id)) {
+          list = list.filter(x => x !== id);
+          showToast('Removed from reading list');
+        } else {
+          list.unshift(id);
+          showToast('Saved to reading list');
+        }
+        setBookmarks(list);
+        renderFeed();
+        renderReadingList();
+        return;
+      }
+
+      const rmEl = e.target.closest('[data-remove-bm]');
+      if (rmEl) {
+        const id = rmEl.getAttribute('data-remove-bm');
+        setBookmarks(getBookmarks().filter(x => x !== id));
+        renderFeed();
+        renderReadingList();
+        showToast('Removed from reading list');
+        return;
+      }
+
+      const shareEl = e.target.closest('[data-share-story]');
+      if (shareEl) {
+        showToast('Story link copied');
+        return;
+      }
+
+      const clapEl = e.target.closest('.js-clap-btn');
+      if (clapEl) {
+        const key = 'preview_claps_' + activeStory.id;
+        let n = parseInt(localStorage.getItem(key) || '0', 10);
+        if (n < 50) {
+          n += 1;
+          localStorage.setItem(key, String(n));
+          syncArticleControls();
+          clapEl.classList.add('is-popping');
+          setTimeout(() => clapEl.classList.remove('is-popping'), 180);
+          if (n === 1) showToast('Thanks for applauding!');
+        }
+      }
+    });
+
+    document.getElementById('artBookmarkBtn').onclick = () => {
+      let list = getBookmarks();
+      if (list.includes(activeStory.id)) {
+        list = list.filter(x => x !== activeStory.id);
+        showToast('Removed from reading list');
+      } else {
+        list.unshift(activeStory.id);
+        showToast('Saved to reading list');
+      }
+      setBookmarks(list);
+      syncArticleControls();
+      renderReadingList();
+    };
+
+    document.getElementById('artShareBtn').onclick = () => showToast('Story link copied');
+    document.getElementById('brandLink').onclick = e => { e.preventDefault(); openFeed(); };
+    document.getElementById('backToFeedBtn').onclick = openFeed;
+    document.getElementById('navFeedBtn').onclick = openFeed;
+    document.getElementById('navArticleBtn').onclick = () => openArticle(activeStory.id);
+    document.getElementById('subscribeBtn').onclick = () => showToast('In Blogger, this links to your RSS / newsletter feed');
+    document.getElementById('followInlineBtn').onclick = () => showToast('Following ' + activeStory.author);
+    document.getElementById('bioFollowBtn').onclick = () => showToast('Following ' + activeStory.author);
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      if (currentView !== 'feed') openFeed();
+      else renderFeed();
+    });
+
+    document.getElementById('themeToggle').onclick = () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', 'dark');
+    };
+
+    window.addEventListener('scroll', () => {
+      if (currentView !== 'article') return;
+      const body = document.getElementById('articleBody');
+      const rect = body.getBoundingClientRect();
+      const total = body.offsetHeight - window.innerHeight * 0.5;
+      const pct = total > 0 ? Math.min(100, Math.max(0, (-rect.top / total) * 100)) : 0;
+      document.getElementById('readingProgress').style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+
+    renderTopics();
+    renderStaffPicks();
+    renderFeed();
+    renderReadingList();
+  </script>
+</body>
+</html>

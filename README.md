@@ -9,6 +9,7 @@ personal-projects-monorepo/
 ├── .moon/
 │   └── workspace.yml        # Moon workspace & project graph configuration
 ├── apps/
+│   ├── blogger_theme/       # Medium-inspired Blogger XML theme (modular src + Python build)
 │   ├── landing_page/        # Personal portal site (Next.js + TypeScript)
 │   ├── portfolio/           # Personal portfolio SPA (React + Vite)
 │   └── assistant_be/        # Reserved directory (currently empty / not yet configured)
@@ -24,6 +25,7 @@ personal-projects-monorepo/
 | --- | --- | --- | --- | --- |
 | `landing_page` | [`apps/landing_page`](./apps/landing_page/README.md) | `portal-personal` | Next.js 16 (Turbopack), React 19, TypeScript, Tailwind CSS v4, Sass, Biome | Active |
 | `portfolio` | [`apps/portfolio`](./apps/portfolio/README.md) | `personal-portfolio` | React 18, Vite 5, React Router 6, Redux Toolkit, Tailwind CSS v3, Sass, ESLint | Active |
+| `blogger_theme` | [`apps/blogger_theme`](./apps/blogger_theme/README.md) | `blogger_theme` | Blogger Layout v3 XML, Vanilla CSS/JS, Python 3 build & validator | Active |
 | — | `apps/assistant_be` | — | — | Placeholder (empty) |
 
 ### 1. `landing_page` (`apps/landing_page`)

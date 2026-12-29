@@ -1,0 +1,42 @@
+  <!-- Email Newsletter Popup Modal -->
+  <div aria-hidden='true' aria-labelledby='newsletterModalTitle' aria-modal='true' class='newsletter-modal-overlay' id='newsletterModal' role='dialog'>
+    <div class='newsletter-modal-card'>
+      <button aria-label='Close newsletter popup' class='newsletter-modal-close' id='newsletterCloseBtn' type='button'>
+        <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'>
+          <line x1='18' x2='6' y1='6' y2='18'/>
+          <line x1='6' x2='18' y1='6' y2='18'/>
+        </svg>
+      </button>
+
+      <div aria-hidden='true' class='newsletter-modal-badge'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7' viewBox='0 0 24 24'>
+          <rect height='16' rx='2' width='20' x='2' y='4'/>
+          <polyline points='22,6 12,13 2,6'/>
+        </svg>
+      </div>
+
+      <b:section class='newsletter-modal-section' id='newsletter-modal-section' maxwidgets='1' name='Newsletter Popup' showaddelement='no'>
+        <b:widget id='HTML2' locked='false' title='Get stories in your inbox' type='HTML' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<p class="newsletter-modal-desc">Subscribe to get the latest stories, notes, and essays delivered directly to your email.</p>
+<form class="newsletter-form" action="#YOUR_NEWSLETTER_ENDPOINT" method="post" target="_blank">
+  <label class="sr-only" for="newsletterEmail">Email address</label>
+  <input class="newsletter-input" id="newsletterEmail" name="email" placeholder="you@example.com" required="required" type="email"/>
+  <button class="btn-pill btn-pill-accent newsletter-submit" type="submit">Subscribe</button>
+</form>
+<p class="newsletter-modal-note">No spam. Unsubscribe anytime.</p>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <b:if cond='data:title != ""'>
+              <h2 class='newsletter-modal-title' id='newsletterModalTitle'><data:title/></h2>
+            </b:if>
+            <div class='newsletter-modal-body'>
+              <data:content/>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <div aria-live='polite' class='newsletter-modal-status' id='newsletterStatus' role='status'/>
+    </div>
+  </div>

@@ -1,0 +1,116 @@
+  <!-- =================================================
+       STICKY EDITORIAL HEADER
+       ================================================= -->
+  <header class='site-header' role='banner'>
+    <div class='header-inner'>
+      <div class='header-left'>
+        <b:section class='brand-section' id='header-brand' maxwidgets='1' name='Blog Logo &amp; Title' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='Blog Header' type='Header' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='displayUrl'/>
+              <b:widget-setting name='displayHeight'>0</b:widget-setting>
+              <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+              <b:widget-setting name='useImage'>false</b:widget-setting>
+              <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+              <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+              <b:widget-setting name='displayWidth'>0</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+              <a class='site-brand' expr:href='data:blog.homepageUrl' expr:title='data:title'>
+                <b:if cond='data:sourceUrl'>
+                  <img expr:alt='data:title' expr:src='data:sourceUrl'/>
+                <b:else/>
+                  <span><data:title/></span>
+                </b:if>
+              </a>
+            </b:includable>
+            <b:includable id='behindImageStyle'/>
+            <b:includable id='description'/>
+            <b:includable id='image'/>
+            <b:includable id='title'/>
+          </b:widget>
+        </b:section>
+
+        <!-- Search Pill -->
+        <form action='/search' class='header-search' method='get' role='search'>
+          <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'>
+            <circle cx='11' cy='11' r='7.5'/>
+            <line x1='20' x2='16.35' y1='20' y2='16.35'/>
+          </svg>
+          <input aria-label='Search stories' autocomplete='off' expr:value='data:view.isSearch ? data:view.search.query : ""' name='q' placeholder='Search' type='search'/>
+        </form>
+      </div>
+
+      <div class='header-right'>
+        <!-- Top Navigation Links -->
+        <b:section class='nav-section' id='header-nav' maxwidgets='1' name='Top Navigation' showaddelement='no'>
+          <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"/","position":0,"title":"Home"}}]]></b:widget-setting>
+              <b:widget-setting name='homeTitle'>Home</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <nav aria-label='Primary navigation'>
+                <ul class='header-nav'>
+                  <b:loop values='data:links' var='link'>
+                    <li>
+                      <a expr:class='data:link.isCurrentPage ? "is-active" : ""' expr:href='data:link.href'>
+                        <data:link.title/>
+                      </a>
+                    </li>
+                  </b:loop>
+                </ul>
+              </nav>
+            </b:includable>
+            <b:includable id='content'/>
+            <b:includable id='overflowButton'/>
+            <b:includable id='overflowablePageList'/>
+            <b:includable id='pageLink'/>
+            <b:includable id='pageList'/>
+          </b:widget>
+        </b:section>
+
+        <!-- Mobile Search Toggle -->
+        <button aria-expanded='false' aria-label='Open search' class='icon-btn mobile-search-toggle' id='mobileSearchToggle' type='button'>
+          <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'>
+            <circle cx='11' cy='11' r='7.5'/>
+            <line x1='20' x2='16.35' y1='20' y2='16.35'/>
+          </svg>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button aria-label='Toggle dark mode' class='icon-btn theme-toggle' id='themeToggle' title='Toggle dark mode' type='button'>
+          <svg aria-hidden='true' class='icon-moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7' viewBox='0 0 24 24'>
+            <path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/>
+          </svg>
+          <svg aria-hidden='true' class='icon-sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7' viewBox='0 0 24 24'>
+            <circle cx='12' cy='12' r='4.5'/>
+            <line x1='12' x2='12' y1='2' y2='4'/>
+            <line x1='12' x2='12' y1='20' y2='22'/>
+            <line x1='4.93' x2='6.34' y1='4.93' y2='6.34'/>
+            <line x1='17.66' x2='19.07' y1='17.66' y2='19.07'/>
+            <line x1='2' x2='4' y1='12' y2='12'/>
+            <line x1='20' x2='22' y1='12' y2='12'/>
+            <line x1='4.93' x2='6.34' y1='19.07' y2='17.66'/>
+            <line x1='17.66' x2='19.07' y1='6.34' y2='4.93'/>
+          </svg>
+        </button>
+
+        <!-- Email Newsletter Subscribe Pill -->
+        <button class='btn-pill btn-pill-accent btn-subscribe-header js-open-newsletter' type='button'>
+          Subscribe
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Search Drawer -->
+  <div class='mobile-search-bar' id='mobileSearchBar'>
+    <form action='/search' class='header-search' method='get' role='search'>
+      <svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'>
+        <circle cx='11' cy='11' r='7.5'/>
+        <line x1='20' x2='16.35' y1='20' y2='16.35'/>
+      </svg>
+      <input aria-label='Search stories' autocomplete='off' expr:value='data:view.isSearch ? data:view.search.query : ""' id='mobileSearchInput' name='q' placeholder='Search stories...' type='search'/>
+    </form>
+  </div>

@@ -1,0 +1,29 @@
+/*
+-----------------------------------------------
+Blogger Theme: Editorial Medium
+Style: Clean Medium-inspired publication theme
+Layout Version: 3 (Widget Version 2)
+-----------------------------------------------
+
+<Variable name="keycolor" description="Main Accent Color" type="color" default="#1a8917" value="#1a8917"/>
+
+<Group description="Colors">
+  <Variable name="body.background.color" description="Page Background" type="color" default="#ffffff" value="#ffffff"/>
+  <Variable name="body.surface.color" description="Subtle Surface (Pills and Cards)" type="color" default="#f2f2f2" value="#f2f2f2"/>
+  <Variable name="body.text.color" description="Primary Text Color" type="color" default="#242424" value="#242424"/>
+  <Variable name="body.muted.color" description="Secondary Text Color" type="color" default="#6b6b6b" value="#6b6b6b"/>
+  <Variable name="body.border.color" description="Hairline Border Color" type="color" default="#f2f2f2" value="#f2f2f2"/>
+  <Variable name="accent.color" description="Accent Color (Buttons and Highlights)" type="color" default="#1a8917" value="#1a8917"/>
+  <Variable name="accent.hover.color" description="Accent Hover Color" type="color" default="#156d12" value="#156d12"/>
+</Group>
+*/
+
+:root {
+  --bg: $(body.background.color);
+  --surface: $(body.surface.color);
+  --text: $(body.text.color);
+  --text-muted: $(body.muted.color);
+  --border: $(body.border.color);
+  --accent: $(accent.color);
+  --accent-hover: $(accent.hover.color);
+}

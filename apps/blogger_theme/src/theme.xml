@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:js='true' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+{{PARTIAL:head.xml}}
+
+<body expr:class='data:view.isSingleItem ? "is-single-view" : "is-feed-view"'>
+  <!-- Reading Progress Bar on Posts -->
+  <b:if cond='data:view.isPost'>
+    <div aria-hidden='true' class='reading-progress' id='readingProgress'/>
+  </b:if>
+
+{{PARTIAL:header.xml}}
+
+  <!-- =================================================
+       MAIN CONTENT AREA
+       ================================================= -->
+  <div expr:class='(data:view.isMultipleItems or data:view.isLayoutMode) ? "site-shell" : "single-shell"'>
+    <div expr:class='(data:view.isMultipleItems or data:view.isLayoutMode) ? "feed-layout" : "single-layout"'>
+      <main expr:class='(data:view.isMultipleItems or data:view.isLayoutMode) ? "feed-main" : "single-main"' id='main-content' role='main'>
+        <!-- Horizontal Topic Filter Tabs (Feed & Layout Mode) -->
+        <b:if cond='data:view.isMultipleItems or data:view.isLayoutMode'>
+          <b:section class='topic-tabs-section' id='feed-topic-tabs' maxwidgets='1' name='Feed Topic Tabs' showaddelement='yes'>
+            <b:widget id='Label1' locked='false' title='Topics Bar' type='Label' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+                <b:widget-setting name='display'>LIST</b:widget-setting>
+                <b:widget-setting name='selectedLabelsList'/>
+                <b:widget-setting name='showType'>ALL</b:widget-setting>
+                <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='this'>
+                <div class='topic-bar-wrap'>
+                  <nav aria-label='Story topics' class='topic-bar'>
+                    <a expr:class='data:view.isHomepage ? "topic-tab is-active" : "topic-tab"' expr:href='data:blog.homepageUrl'>
+                      For you
+                    </a>
+                    <b:loop values='data:labels' var='label'>
+                      <a expr:class='(data:view.isLabelSearch and data:view.search.label == data:label.name) ? "topic-tab is-active" : "topic-tab"' expr:href='data:label.url'>
+                        <data:label.name/>
+                      </a>
+                    </b:loop>
+                  </nav>
+                </div>
+              </b:includable>
+              <b:includable id='cloud'/>
+              <b:includable id='content'/>
+              <b:includable id='list'/>
+            </b:widget>
+          </b:section>
+        </b:if>
+
+        <!-- Search / Label / Archive Header -->
+        <b:if cond='data:view.isLabelSearch'>
+          <div class='collection-banner'>
+            <div class='collection-eyebrow'>Topic</div>
+            <h1 class='collection-title'><data:view.search.label/></h1>
+          </div>
+        <b:elseif cond='data:view.isSearch'/>
+          <div class='collection-banner'>
+            <div class='collection-eyebrow'>Search results for</div>
+            <h1 class='collection-title'><data:view.search.query/></h1>
+          </div>
+        <b:elseif cond='data:view.isArchive'/>
+          <div class='collection-banner'>
+            <div class='collection-eyebrow'>Archive</div>
+            <h1 class='collection-title'><data:view.archive.rangeMessage/></h1>
+          </div>
+        </b:if>
+
+{{PARTIAL:blog-widget.xml}}
+      </main>
+
+{{PARTIAL:sidebar.xml}}
+    </div>
+  </div>
+
+  <!-- Minimal Footer on Single Post, Static Page & 404 Views -->
+  <b:if cond='data:view.isSingleItem or data:view.isError'>
+    <footer class='site-footer' role='contentinfo'>
+      <div class='site-footer-inner'>
+        <a class='site-brand' expr:href='data:blog.homepageUrl' style='font-size: 1.25rem;'>
+          <data:blog.title/>
+        </a>
+        <ul class='site-footer-links'>
+          <li><a expr:href='data:blog.homepageUrl'>Home</a></li>
+          <li><a expr:href='data:blog.homepageUrl + "feeds/posts/default?alt=rss"' rel='noopener' target='_blank'>RSS Feed</a></li>
+          <li>&#169; <span class='js-year'>2026</span> <data:blog.title/></li>
+        </ul>
+      </div>
+    </footer>
+  </b:if>
+
+{{PARTIAL:newsletter-modal.xml}}
+
+  <!-- Toast Notification -->
+  <div aria-live='polite' class='toast' id='toast' role='status'/>
+
+  <!-- =================================================
+       INTERACTIVE THEME SCRIPTS (Zero Dependencies)
+       ================================================= -->
+  <script>
+  //<![CDATA[
+{{MAIN_JS}}
+  //]]>
+  </script>
+</body>
+</html>

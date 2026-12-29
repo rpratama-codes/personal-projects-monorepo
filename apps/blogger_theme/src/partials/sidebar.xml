@@ -1,0 +1,148 @@
+      <!-- RIGHT STICKY SIDEBAR (Feed & Layout Mode Only) -->
+      <b:if cond='data:view.isMultipleItems or data:view.isLayoutMode'>
+        <aside aria-label='Sidebar' class='feed-sidebar'>
+          <b:section class='sidebar-section' id='sidebar' name='Sidebar Widgets' showaddelement='yes'>
+            <!-- Popular Posts ("Staff Picks" Style) -->
+            <b:widget id='PopularPosts1' locked='false' title='Staff Picks' type='PopularPosts' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='numItemsToShow'>4</b:widget-setting>
+                <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+                <b:widget-setting name='showSnippets'>false</b:widget-setting>
+                <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='this'>
+                <b:if cond='data:posts.notEmpty'>
+                  <div class='sidebar-block'>
+                    <h2 class='sidebar-heading'><data:title/></h2>
+                    <ul class='staff-pick-list'>
+                      <b:loop values='data:posts' var='post'>
+                        <li class='staff-pick-item'>
+                          <div class='staff-pick-author'>
+                            <b:if cond='data:post.author.authorPhoto.image'>
+                              <img class='avatar-xs' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.image' loading='lazy'/>
+                            <b:else/>
+                              <span aria-hidden='true' class='avatar-xs avatar-placeholder js-avatar-initial' expr:data-author='data:post.author.name'>A</span>
+                            </b:if>
+                            <span><data:post.author.name/></span>
+                          </div>
+                          <h3 class='staff-pick-title'>
+                            <a expr:href='data:post.url'><data:post.title/></a>
+                          </h3>
+                          <span class='staff-pick-date'><data:post.date/></span>
+                        </li>
+                      </b:loop>
+                    </ul>
+                  </div>
+                </b:if>
+              </b:includable>
+              <b:includable id='blogThisShare'/>
+              <b:includable id='bylineByName'/>
+              <b:includable id='bylineRegion'/>
+              <b:includable id='commentsLink'/>
+              <b:includable id='commentsLinkIframe'/>
+              <b:includable id='emailPostIcon'/>
+              <b:includable id='facebookShare'/>
+              <b:includable id='footerBylines'/>
+              <b:includable id='headerByline'/>
+              <b:includable id='itemBody'/>
+              <b:includable id='itemContent'/>
+              <b:includable id='itemSnippet'/>
+              <b:includable id='itemThumbnail'/>
+              <b:includable id='itemTitle'/>
+              <b:includable id='linkShare'/>
+              <b:includable id='otherSharingButton'/>
+              <b:includable id='platformShare'/>
+              <b:includable id='postAuthor'/>
+              <b:includable id='postCommentsLink'/>
+              <b:includable id='postJumpLink'/>
+              <b:includable id='postLabels'/>
+              <b:includable id='postLocation'/>
+              <b:includable id='postReactions'/>
+              <b:includable id='postShareButtons'/>
+              <b:includable id='postTimestamp'/>
+              <b:includable id='sharingButton'/>
+              <b:includable id='sharingButtonContent'/>
+              <b:includable id='sharingButtons'/>
+              <b:includable id='sharingButtonsMenu'/>
+              <b:includable id='sharingPlatformIcon'/>
+              <b:includable id='snippetedPostByline'/>
+              <b:includable id='snippetedPostContent'/>
+              <b:includable id='snippetedPostThumbnail'/>
+              <b:includable id='snippetedPostTitle'/>
+              <b:includable id='snippetedPosts'/>
+            </b:widget>
+
+            <!-- Recommended Topics (Labels Cloud) -->
+            <b:widget id='Label2' locked='false' title='Recommended topics' type='Label' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='sorting'>FREQUENCY</b:widget-setting>
+                <b:widget-setting name='display'>CLOUD</b:widget-setting>
+                <b:widget-setting name='selectedLabelsList'/>
+                <b:widget-setting name='showType'>ALL</b:widget-setting>
+                <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='this'>
+                <b:if cond='data:labels.notEmpty'>
+                  <div class='sidebar-block'>
+                    <h2 class='sidebar-heading'><data:title/></h2>
+                    <div class='topics-cloud'>
+                      <b:loop values='data:labels' var='label'>
+                        <a class='topic-pill' expr:href='data:label.url'>
+                          <data:label.name/>
+                        </a>
+                      </b:loop>
+                    </div>
+                  </div>
+                </b:if>
+              </b:includable>
+              <b:includable id='cloud'/>
+              <b:includable id='content'/>
+              <b:includable id='list'/>
+            </b:widget>
+
+            <!-- Customizable About / Intro Box -->
+            <b:widget id='HTML1' locked='false' title='Writing on this blog' type='HTML' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='content'><![CDATA[<p>Thoughtful essays, engineering notes, and stories worth your time. Edit this box anytime in Blogger Layout.</p>]]></b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <div class='sidebar-block'>
+                  <div class='sidebar-card'>
+                    <b:if cond='data:title != ""'>
+                      <h2 class='sidebar-heading'><data:title/></h2>
+                    </b:if>
+                    <data:content/>
+                  </div>
+                </div>
+              </b:includable>
+            </b:widget>
+          </b:section>
+
+          <!-- Sidebar Minimal Footer Links -->
+          <div class='sidebar-footer'>
+            <b:section class='footer-links-section' id='sidebar-footer-links' maxwidgets='1' name='Footer Links' showaddelement='no'>
+              <b:widget id='LinkList1' locked='false' title='Footer Links' type='LinkList' version='2' visible='true'>
+                <b:widget-settings>
+                  <b:widget-setting name='shownum'>6</b:widget-setting>
+                  <b:widget-setting name='sorting'>NONE</b:widget-setting>
+                  <b:widget-setting name='link-1'>/feeds/posts/default?alt=rss</b:widget-setting>
+                  <b:widget-setting name='link-0'>/</b:widget-setting>
+                  <b:widget-setting name='text-1'>RSS</b:widget-setting>
+                  <b:widget-setting name='text-0'>Home</b:widget-setting>
+                </b:widget-settings>
+                <b:includable id='main'>
+                  <ul class='sidebar-footer-links'>
+                    <b:loop values='data:links' var='link'>
+                      <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                    </b:loop>
+                  </ul>
+                </b:includable>
+                <b:includable id='content'/>
+              </b:widget>
+            </b:section>
+            <div class='sidebar-copyright'>
+              &#169; <span class='js-year'>2026</span> <data:blog.title/>
+            </div>
+          </div>
+        </aside>
+      </b:if>

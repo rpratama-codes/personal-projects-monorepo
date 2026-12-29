@@ -1,0 +1,22 @@
+id: 'blogger_theme'
+
+tasks:
+  build:
+    command: 'python3 scripts/build.py'
+    inputs:
+      - 'src/**/*'
+      - 'scripts/build.py'
+    outputs:
+      - 'dist/medium-theme.xml'
+
+  validate:
+    command: 'python3 scripts/validate.py'
+    deps:
+      - '~:build'
+    inputs:
+      - 'dist/medium-theme.xml'
+      - 'scripts/validate.py'
+
+  preview:
+    command: 'python3 -m http.server 8000'
+    preset: 'server'

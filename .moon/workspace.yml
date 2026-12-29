@@ -4,6 +4,7 @@
 projects:
   landing_page: 'apps/landing_page'
   portfolio: 'apps/portfolio'
+  blogger_theme: 'apps/blogger_theme'
 
 
 # Configures the version control system (VCS). Also known as

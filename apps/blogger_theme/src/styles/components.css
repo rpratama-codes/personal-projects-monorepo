@@ -244,6 +244,46 @@
   display: block;
 }
 
+.newsletter-powered {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+.newsletter-powered-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.newsletter-powered-badge:hover {
+  border-color: var(--text-muted);
+  background-color: var(--surface-hover);
+}
+
+.newsletter-powered-badge svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
 body.modal-open {
   overflow: hidden;
 }
